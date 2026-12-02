@@ -51,8 +51,8 @@
   },
   "packageManager": "pnpm@12.24.0",
   "lint-staged": {
-    "*": [
-      "secretlint"
-    ]
+    "*.{js,mjs,ts}": "eslint --max-warnings 0",
+    "*.{css,scss}": "stylelint",
+    "*": "prettier --check --ignore-unknown"
   }
 }
