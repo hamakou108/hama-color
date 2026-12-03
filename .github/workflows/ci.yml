@@ -11,17 +11,14 @@ permissions:
 jobs:
   check-and-test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: ['24.13.0']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Enable corepack
         run: corepack enable
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version-file: .node-version
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Check build
